@@ -1,0 +1,177 @@
+html, body {
+  margin: 0;
+  background: transparent;
+  overflow: hidden;
+  font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  color: #fff;
+  user-select: none;
+}
+
+#wrap {
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+}
+
+#island {
+  --ease: cubic-bezier(0.2, 0.9, 0.25, 1.08);
+  background: #000;
+  border-radius: 22px;
+  box-sizing: border-box;
+  overflow: hidden;
+  width: 120px;
+  height: 32px;
+  padding: 4px 10px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+  transition: width 0.45s var(--ease), height 0.45s var(--ease),
+    border-radius 0.45s var(--ease), padding 0.45s var(--ease);
+}
+
+#island.idle { width: 96px; height: 28px; }
+#island.compact { width: 280px; height: 36px; }
+#island.expanded {
+  width: 430px;
+  height: 184px;
+  border-radius: 32px;
+  padding: 16px 18px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 28px;
+  transition: height 0.45s var(--ease);
+}
+#island.expanded .row { height: 62px; gap: 14px; }
+
+#cover {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #222;
+  flex: none;
+  transition: width 0.45s var(--ease), height 0.45s var(--ease), border-radius 0.45s;
+}
+#island.expanded #cover { width: 62px; height: 62px; border-radius: 14px; }
+#island.idle .row > *:not(#cover) { opacity: 0; }
+#island.idle #cover { opacity: 0; }
+
+/* Teks satu baris saat kecil (lirik atau judul) */
+.line {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.25s;
+}
+#island.expanded .line { display: none; }
+
+.meta { display: none; flex: 1; min-width: 0; }
+#island.expanded .meta { display: block; }
+.title {
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.artist {
+  font-size: 13px;
+  color: #a1a1a6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+/* Equalizer kecil */
+.eq { display: flex; align-items: flex-end; gap: 2px; height: 14px; flex: none; }
+.eq i {
+  display: block;
+  width: 3px;
+  height: 4px;
+  border-radius: 2px;
+  background: #ff5a7a;
+}
+#island.playing .eq i { animation: eq 0.9s ease-in-out infinite; }
+#island.playing .eq i:nth-child(2) { animation-delay: -0.3s; }
+#island.playing .eq i:nth-child(3) { animation-delay: -0.6s; }
+#island.playing .eq i:nth-child(4) { animation-delay: -0.15s; }
+@keyframes eq {
+  0%, 100% { height: 3px; }
+  50% { height: 14px; }
+}
+
+/* Bagian yang hanya tampil saat membesar */
+.expanded-only {
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.3s var(--ease);
+}
+#island.expanded .expanded-only {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition-delay: 0.12s;
+}
+
+.lyric {
+  height: 22px;
+  margin-top: 8px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lyric.dim { color: #6e6e73; font-weight: 400; }
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #a1a1a6;
+  font-variant-numeric: tabular-nums;
+}
+.progress .bar {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: #3a3a3c;
+  overflow: hidden;
+}
+#fill { height: 100%; width: 0; background: #fff; border-radius: 2px; }
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  margin-top: 6px;
+}
+.controls button {
+  background: none;
+  border: 0;
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.12s, background 0.12s;
+}
+.controls button:hover { background: rgba(255, 255, 255, 0.12); }
+.controls button:active { transform: scale(0.88); }
+.controls svg { width: 22px; height: 22px; }
+#toggle svg { width: 26px; height: 26px; }

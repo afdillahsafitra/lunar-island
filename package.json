@@ -1,0 +1,22 @@
+{
+  "name": "lunar-island",
+  "version": "0.1.0",
+  "description": "Dynamic Island + menu bar bergaya Mac untuk Windows, dengan info lagu dan lirik",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.lunar.island",
+    "productName": "Lunar Island",
+    "files": ["src/**/*", "assets/**/*", "scripts/**/*", "package.json"],
+    "win": {
+      "target": ["portable"]
+    }
+  }
+}

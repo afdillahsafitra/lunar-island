@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'" />
+  <style>
+    html, body { margin: 0; background: transparent; overflow: hidden; user-select: none;
+      font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; }
+    #bar {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 100vh; padding: 0 14px; box-sizing: border-box;
+      color: #fff; font-size: 13px; font-weight: 500;
+      backdrop-filter: blur(24px) saturate(1.6);
+      -webkit-backdrop-filter: blur(24px) saturate(1.6);
+    }
+    .side { display: flex; align-items: center; gap: 16px; flex: 1; }
+    .side.right { justify-content: flex-end; }
+    .logo { width: 14px; height: 14px; border-radius: 50%; background: #fff; position: relative; overflow: hidden; }
+    .logo::after { content: ""; position: absolute; width: 14px; height: 14px; border-radius: 50%;
+      background: #222; left: 5px; top: -4px; }
+    #left { font-weight: 700; }
+    .batt { display: flex; align-items: center; gap: 5px; }
+    .batt .shell { width: 22px; height: 10px; border: 1.5px solid #fff; border-radius: 3px; padding: 1px; position: relative; opacity: .9; }
+    .batt .shell::after { content: ""; position: absolute; right: -4px; top: 2px; width: 2px; height: 4px; background: #fff; border-radius: 0 1px 1px 0; }
+    .batt .level { height: 100%; background: #fff; border-radius: 1px; width: 100%; }
+    .batt.low .level { background: #ff453a; }
+    .batt.charging .level { background: #30d158; }
+    .click { padding: 2px 6px; border-radius: 6px; cursor: default; }
+    .click:hover { background: rgba(255,255,255,.18); }
+  </style>
+</head>
+<body>
+  <div id="bar">
+    <div class="side">
+      <div class="click" id="logo" title="Start (klik kanan: menu Lunar Island)" style="display:flex;align-items:center"><div class="logo"></div></div>
+      <span id="left"></span>
+    </div>
+    <div class="side right">
+      <div class="click" id="quick" title="Pengaturan cepat" style="display:flex;align-items:center;gap:10px"><svg id="wifi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M2 8.5a15 15 0 0 1 20 0"/><path d="M5.5 12a10 10 0 0 1 13 0"/><path d="M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1" fill="#fff"/></svg>
+      <div id="batt" class="batt" style="display:none">
+        <span id="pct"></span>
+        <div class="shell"><div class="level" id="level"></div></div>
+      </div>
+      </div>
+      <div class="click" id="notif" title="Notifikasi dan kalender" style="display:flex;gap:10px">
+        <span id="date"></span>
+        <span id="clock"></span>
+      </div>
+    </div>
+  </div>
+  <script src="bar.js"></script>
+</body>
+</html>
